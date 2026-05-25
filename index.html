@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d0f14;
+      --surface: #13161e;
+      --border: #1e2330;
+      --accent: #4f6ef7;
+      --accent-soft: rgba(79, 110, 247, 0.12);
+      --text-primary: #eaedf5;
+      --text-secondary: #8891aa;
+      --text-muted: #4a5068;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    /* Background texture */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% -10%, rgba(79,110,247,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 110%, rgba(79,110,247,0.05) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Header */
+    header {
+      padding: 4rem 0 3rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 3rem;
+    }
+
+    .app-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent-soft);
+      border: 1px solid rgba(79,110,247,0.25);
+      color: #7b96f9;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.85rem;
+      border-radius: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .app-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: #4f6ef7;
+      border-radius: 50%;
+      box-shadow: 0 0 6px #4f6ef7;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .subtitle {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .subtitle span { display: flex; align-items: center; gap: 0.3rem; }
+
+    /* Table of contents */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .toc-title {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .toc ol {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem 2rem;
+    }
+
+    @media (max-width: 540px) { .toc ol { grid-template-columns: 1fr; } }
+
+    .toc a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .toc a:hover { color: var(--accent); }
+
+    .toc a::before {
+      content: attr(data-num);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 1.2em;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border);
+      animation: fadeUp 0.5s ease both;
+    }
+
+    section:last-of-type { border-bottom: none; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-number {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #4f6ef7;
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 1.25rem;
+    }
+
+    p { color: var(--text-secondary); margin-bottom: 1rem; font-size: 0.95rem; }
+    p:last-child { margin-bottom: 0; }
+
+    ul, ol {
+      color: var(--text-secondary);
+      padding-left: 1.25rem;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    li { margin-bottom: 0.4rem; }
+
+    /* Info box */
+    .info-box {
+      background: var(--accent-soft);
+      border: 1px solid rgba(79,110,247,0.2);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+      font-size: 0.9rem;
+      color: #a0afd4;
+    }
+
+    /* Contact card */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .contact-card p { margin-bottom: 0.4rem; }
+
+    .contact-card a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .contact-card a:hover { opacity: 0.75; }
+
+    /* Footer */
+    footer {
+      padding: 2.5rem 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+    }
+
+    strong { color: var(--text-primary); font-weight: 500; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="app-badge">Documento Legal</div>
+    <h1>Política de Privacidad</h1>
+    <div class="subtitle">
+      <span>📅 Última actualización: 25 de mayo de 2025</span>
+      <span>🌐 Versión en español</span>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <p class="toc-title">Contenido</p>
+    <ol>
+      <li><a href="#s1" data-num="01">Información que recopilamos</a></li>
+      <li><a href="#s2" data-num="02">Uso de la información</a></li>
+      <li><a href="#s3" data-num="03">Compartir información</a></li>
+      <li><a href="#s4" data-num="04">Retención de datos</a></li>
+      <li><a href="#s5" data-num="05">Seguridad</a></li>
+      <li><a href="#s6" data-num="06">Tus derechos</a></li>
+      <li><a href="#s7" data-num="07">Menores de edad</a></li>
+      <li><a href="#s8" data-num="08">Cambios en esta política</a></li>
+      <li><a href="#s9" data-num="09">Contacto</a></li>
+    </ol>
+  </nav>
+
+  <div class="info-box">
+    Esta Política de Privacidad describe cómo recopilamos, usamos y protegemos tu información personal cuando utilizas nuestra aplicación. Al usar la aplicación, aceptás los términos aquí descritos.
+  </div>
+
+  <section id="s1" style="animation-delay: 0.05s">
+    <p class="section-number">Sección 01</p>
+    <h2>Información que recopilamos</h2>
+    <p>Podemos recopilar los siguientes tipos de información:</p>
+    <ul>
+      <li><strong>Información de perfil:</strong> nombre, dirección de correo electrónico y foto de perfil que proporcionás al registrarte o conectar tu cuenta de Facebook/Instagram.</li>
+      <li><strong>Información de uso:</strong> datos sobre cómo interactuás con la aplicación, páginas visitadas, funciones utilizadas y tiempo de sesión.</li>
+      <li><strong>Información del dispositivo:</strong> modelo del dispositivo, sistema operativo, identificadores únicos y datos de red.</li>
+      <li><strong>Datos de Facebook/Meta:</strong> según los permisos que otorguéscuando iniciás sesión con Facebook, podemos acceder a tu perfil público, correo electrónico y otros datos autorizados.</li>
+    </ul>
+  </section>
+
+  <section id="s2" style="animation-delay: 0.1s">
+    <p class="section-number">Sección 02</p>
+    <h2>Uso de la información</h2>
+    <p>Usamos la información recopilada para los siguientes fines:</p>
+    <ul>
+      <li>Proveer, operar y mantener la aplicación.</li>
+      <li>Personalizar tu experiencia dentro de la aplicación.</li>
+      <li>Mejorar funcionalidades y desarrollar nuevas características.</li>
+      <li>Comunicarnos con vos sobre actualizaciones, soporte técnico o cambios importantes.</li>
+      <li>Cumplir con obligaciones legales aplicables.</li>
+    </ul>
+    <p>No utilizamos tu información para publicidad de terceros ni la vendemos a otras empresas.</p>
+  </section>
+
+  <section id="s3" style="animation-delay: 0.15s">
+    <p class="section-number">Sección 03</p>
+    <h2>Compartir información con terceros</h2>
+    <p>No compartimos tu información personal con terceros, salvo en las siguientes circunstancias:</p>
+    <ul>
+      <li><strong>Proveedores de servicio:</strong> empresas que nos asisten en la operación de la aplicación (hosting, analítica), bajo acuerdos de confidencialidad.</li>
+      <li><strong>Cumplimiento legal:</strong> cuando sea requerido por ley, orden judicial o autoridad competente.</li>
+      <li><strong>Protección de derechos:</strong> para proteger la seguridad, los derechos o la propiedad de nuestra empresa o de terceros.</li>
+      <li><strong>Transferencia de negocio:</strong> en caso de fusión, adquisición o venta de activos, tus datos podrían ser transferidos con previo aviso.</li>
+    </ul>
+  </section>
+
+  <section id="s4" style="animation-delay: 0.2s">
+    <p class="section-number">Sección 04</p>
+    <h2>Retención de datos</h2>
+    <p>Conservamos tu información personal durante el tiempo que sea necesario para cumplir con los fines descritos en esta política, o según lo exija la legislación aplicable. Cuando ya no necesitemos tus datos, los eliminaremos o anonimizaremos de forma segura.</p>
+    <p>Podés solicitar la eliminación de tu cuenta y datos en cualquier momento contactándonos directamente.</p>
+  </section>
+
+  <section id="s5" style="animation-delay: 0.25s">
+    <p class="section-number">Sección 05</p>
+    <h2>Seguridad de los datos</h2>
+    <p>Implementamos medidas técnicas y organizativas razonables para proteger tu información contra acceso no autorizado, pérdida, alteración o divulgación. Estas medidas incluyen:</p>
+    <ul>
+      <li>Cifrado de datos en tránsito mediante HTTPS/TLS.</li>
+      <li>Acceso restringido a información personal solo al personal autorizado.</li>
+      <li>Revisiones periódicas de nuestras prácticas de seguridad.</li>
+    </ul>
+    <div class="info-box">
+      Ningún método de transmisión por Internet o almacenamiento electrónico es 100% seguro. Si bien nos esforzamos por proteger tu información, no podemos garantizar seguridad absoluta.
+    </div>
+  </section>
+
+  <section id="s6" style="animation-delay: 0.3s">
+    <p class="section-number">Sección 06</p>
+    <h2>Tus derechos</h2>
+    <p>Según la legislación aplicable, tenés derecho a:</p>
+    <ul>
+      <li><strong>Acceder</strong> a la información personal que tenemos sobre vos.</li>
+      <li><strong>Rectificar</strong> datos inexactos o incompletos.</li>
+      <li><strong>Eliminar</strong> tu información personal de nuestros sistemas.</li>
+      <li><strong>Oponerte</strong> al tratamiento de tus datos en determinadas circunstancias.</li>
+      <li><strong>Portabilidad</strong> de tus datos en formato legible por máquina.</li>
+      <li><strong>Revocar</strong> el consentimiento otorgado en cualquier momento.</li>
+    </ul>
+    <p>Para ejercer cualquiera de estos derechos, contactanos a través de los medios indicados en la sección de Contacto.</p>
+  </section>
+
+  <section id="s7" style="animation-delay: 0.35s">
+    <p class="section-number">Sección 07</p>
+    <h2>Menores de edad</h2>
+    <p>Esta aplicación no está dirigida a menores de 13 años. No recopilamos intencionalmente información personal de niños menores de 13 años. Si tomamos conocimiento de que hemos recopilado datos de un menor sin el consentimiento parental verificable, tomaremos medidas para eliminar esa información de nuestros servidores.</p>
+    <p>Si sos padre, madre o tutor y creés que tu hijo/a nos proporcionó información personal, contactanos de inmediato.</p>
+  </section>
+
+  <section id="s8" style="animation-delay: 0.4s">
+    <p class="section-number">Sección 08</p>
+    <h2>Cambios en esta política</h2>
+    <p>Podemos actualizar esta Política de Privacidad periódicamente. Te notificaremos sobre cambios significativos mediante un aviso dentro de la aplicación o por correo electrónico antes de que los cambios entren en vigencia.</p>
+    <p>La fecha de "última actualización" al inicio de este documento siempre reflejará la versión más reciente. Te recomendamos revisar esta política periódicamente.</p>
+  </section>
+
+  <section id="s9" style="animation-delay: 0.45s">
+    <p class="section-number">Sección 09</p>
+    <h2>Contacto</h2>
+    <p>Si tenés preguntas, consultas o solicitudes relacionadas con esta Política de Privacidad, podés contactarnos:</p>
+    <div class="contact-card">
+      <p><strong>Nombre de la aplicación:</strong> VIGEST - WhatsApp B</p>
+      <p><strong>Responsable:</strong> Vigest</p>
+      <p><strong>Correo electrónico:</strong> <a href="mailto:vigestor@gmail.com">vigestor@gmail.com</a></p>
+      <p><strong>Sitio web:</strong> <a href="https://vigest.com.ar">https://vigest.com.ar</a></p>
+      <p><strong>País:</strong> Argentina</p>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="container">
+    <p>© 2025 VIGEST - WhatsApp B · Todos los derechos reservados</p>
+    <p style="margin-top:0.4rem">Este documento cumple con los requisitos de la Plataforma Meta y la Ley 25.326 de Protección de Datos Personales (Argentina).</p>
+  </div>
+</footer>
+
+</body>
+</html>
